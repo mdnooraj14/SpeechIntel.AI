@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Audio Transcription</title>
+</head>
+<body>
+    <h1>Upload an Audio File for Transcription</h1>
+    <form method="post" enctype="multipart/form-data">
+        <input type="file" name="audio" accept=".mp3,.wav,.ogg">
+        <button type="submit">Transcribe</button>
+    </form>
+
+    {% if transcription %}
+        <h2>Transcription Result:</h2>
+        <p>{{ transcription }}</p>
+    {% endif %}
+</body>
+</html>

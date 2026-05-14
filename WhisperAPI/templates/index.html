@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Audio Transcription and Diarization</title>
+</head>
+<body>
+    <h1>Upload an Audio File</h1>
+
+    <form action="/transcribe" method="post" enctype="multipart/form-data">
+        <h3>Transcribe Only</h3>
+        <input type="file" name="audio" accept=".mp3,.wav,.ogg" required>
+        <button type="submit">Transcribe</button>
+    </form>
+
+    <form action="/diarize" method="post" enctype="multipart/form-data">
+        <h3>Transcribe & Diarize</h3>
+        <input type="file" name="audio" accept=".mp3,.wav,.ogg" required>
+        <button type="submit">Transcribe & Diarize</button>
+    </form>
+
+    <form action="/generate_chatnote" method="post" enctype="multipart/form-data">
+        <h3>Generate Chat Note</h3>
+        <input type="file" name="audio" accept=".mp3,.wav,.ogg" required>
+        <button type="submit">Generate Chat Note</button>
+    </form>
+
+    {% if transcription %}
+        <h2>Transcription Result:</h2>
+        <p>{{ transcription }}</p>
+    {% endif %}
+
+    {% if transcription_and_diarization %}
+        <h2>Transcription and Diarization Result:</h2>
+        <pre>{{ transcription_and_diarization }}</pre>
+    {% endif %}
+
+    {% if chatnote %}
+        <h2>Generated Chat Note:</h2>
+        <pre>{{ chatnote }}</pre>
+    {% endif %}
+</body>
+</html>
